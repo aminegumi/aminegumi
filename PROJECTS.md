@@ -1,6 +1,6 @@
 # Project index
 
-A curated index of software engineering, algorithms, data engineering and applied AI work. Project names below are presentation titles; repository URLs remain unchanged.
+A curated index of software engineering, algorithms, data engineering and applied AI work. Repository links reflect the renamed repositories.
 
 [Technical case studies and verified results](CASE_STUDIES.md)
 
@@ -8,12 +8,22 @@ A curated index of software engineering, algorithms, data engineering and applie
 
 | Project | Demonstrated focus | Repository |
 | --- | --- | --- |
-| Linear Programming Solver | NumPy, tableau simplex method, Django | [Source](https://github.com/aminegumi/PL_Resolution) |
-| SQL Schema Generator | JavaCC grammar, compiler engineering, SQL DDL | [Source](https://github.com/aminegumi/Generateur-Requetes-SQL) |
-| Spring Boot CI/CD Starter | Automation and container build configuration | [Source](https://github.com/aminegumi/project-psychometrie) |
-| HR Management Platform | Django REST, React, TypeScript | [Source](https://github.com/aminegumi/PFA-INTEGRAL) |
+| Linear Programming Solver | NumPy, tableau simplex method, Django | [Source](https://github.com/aminegumi/linear-programming-solver) |
+| SQL Schema Generator | JavaCC grammar, compiler engineering, SQL DDL | [Source](https://github.com/aminegumi/sql-schema-generator) |
+| HR Management Platform | Django REST, React, TypeScript | [Source](https://github.com/aminegumi/hr-management-platform) |
 
 These are educational or engineering projects. See each README for verified scope, setup requirements and known limitations.
+
+## Additional projects and prototypes
+
+| Project | Scope |
+| --- | --- |
+| [Spring Boot CI/CD Starter](https://github.com/aminegumi/spring-boot-cicd-starter) | Minimal backend scaffold and automation definitions |
+| [AI Medication Adherence](https://github.com/aminegumi/ai-medication-adherence) | Local educational prototype; security and confidentiality review outstanding |
+| [AI Hospital Management](https://github.com/aminegumi/ai-hospital-management) | JavaFX application with API integration; build verified, database/UI unverified |
+| [Academic Certification Platform](https://github.com/aminegumi/academic-certification-platform) | PHP application with synthetic school CSV examples, as confirmed by the repository owner |
+| [Internship Management System](https://github.com/aminegumi/internship-management-system) | PHP application |
+| [Hotel Management System](https://github.com/aminegumi/hotel-management-system) | Windows Forms application |
 
 ## Distributed systems and engineering labs
 
