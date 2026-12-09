@@ -21,7 +21,7 @@ flowchart LR
 
 **Verified results:** 60 deterministic comparisons on 30 bounded feasible problems in 2, 3 and 5 dimensions, for max/min. Objective tolerance 1e-7; feasibility checked. Seven initial regression tests plus expanded reference and degeneracy checks.
 
-**Limitations:** no general Phase I, numerical scaling and anti-cycling need work. Browser demo not yet independently verified.
+**Limitations:** no general Phase I, numerical scaling and anti-cycling need work. Chromium now verifies the sample solution with objective 10. Genuine screenshots are retained in the [browser workflow artifact](https://github.com/aminegumi/PL_Resolution/actions/runs/48318970133) for 30 days.
 
 ## 2. SQL Schema Generator
 
@@ -40,7 +40,7 @@ flowchart LR
     E --> F["Constraint checks"]
 ```
 
-**Verified results:** Java 17 compilation, parser smoke checks, actual MySQL execution, insertion and rejection of duplicate unique or null required values. Auto-increment checked. Other dialects and foreign keys not established.
+**Verified results:** Java 17 compilation, parser smoke checks, actual MySQL execution, insertion and rejection of duplicate unique or null required values. Auto-increment checked. Other dialects and foreign keys not established. The Swing application also passed a desktop UI check, with a genuine screenshot in the [workflow artifact](https://github.com/aminegumi/Generateur-Requetes-SQL/actions/runs/48319412242).
 
 ## 3. AI-Assisted Medication Adherence Platform
 
@@ -64,7 +64,7 @@ The diagram represents component responsibilities, not a verified end-to-end dep
 
 **Verified results:** four offline smoke tests pass with no live API key or webcam. The tests cover selected HTTP endpoints and missing provider credentials, not model accuracy or clinical benefit.
 
-**Limitations:** no clinical validation, no proven trained adherence predictor, no public deployment, full-stack startup and licensing/privacy review outstanding. Direct mobile provider calls disabled pending a secure server-side proxy. Synthetic data only. Do not feature until credential rotation and confidentiality review are complete.
+**Limitations:** no clinical validation, no proven trained adherence predictor, no public deployment, frontend integration and licensing/privacy review outstanding. Spring Boot/PostgreSQL and the separate AI container passed isolated startup checks. Admin bootstrap is opt-in and password hashes are excluded from JSON. Authentication remains simulated. Direct mobile provider calls disabled pending a secure server-side proxy. Synthetic data only. Do not feature until credential rotation and confidentiality review are complete.
 
 ## 4. Hospital Management
 
@@ -78,7 +78,7 @@ The diagram represents component responsibilities, not a verified end-to-end dep
 
 ## Next portfolio evidence
 
-- Capture real UI screenshots from local execution, using synthetic data.
+- Download the verified Simplex and SQL Generator screenshot artifacts before expiration; capture other UIs using synthetic data.
 - Confirm individual contributions and project dates.
 - Record dependencies and reproducible commands.
 - Document authorized, anonymized professional case studies only.
