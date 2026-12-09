@@ -62,9 +62,9 @@ flowchart TD
 
 The diagram represents component responsibilities, not a verified end-to-end deployment.
 
-**Verified results:** four offline smoke tests pass with no live API key or webcam. The tests cover selected HTTP endpoints and missing provider credentials, not model accuracy or clinical benefit.
+**Verified results:** four offline smoke tests pass with no live API key or webcam. The numerical scoring contract passes tests on 1,000 seeded vectors. A separate synthetic ML experiment uses a group-separated holdout (2,700 train / 900 test observations) and compares four baselines/models; logistic regression attained ROC-AUC 0.753366 under the simulated generator. See [benchmark results and provenance](https://github.com/aminegumi/ai-medication-adherence/blob/develop/ml-evaluation/reference-metrics.json). These are not clinical performance estimates.
 
-**Limitations:** no clinical validation, no proven trained adherence predictor, no public deployment, frontend integration and licensing/privacy review outstanding. Spring Boot/PostgreSQL and the separate AI container passed isolated startup checks. Admin bootstrap is opt-in and password hashes are excluded from JSON. Authentication remains simulated. Direct mobile provider calls disabled pending a secure server-side proxy. Synthetic data only. Do not feature until credential rotation and confidentiality review are complete.
+**Limitations:** no clinical validation, no proven trained adherence predictor, no public deployment, frontend integration and licensing/privacy review outstanding. Spring Boot/PostgreSQL and the separate AI container passed isolated startup checks. Admin bootstrap is opt-in and password hashes are excluded from JSON. Authentication on develop remains simulated; an unmerged [migration draft](https://github.com/aminegumi/ai-medication-adherence/pull/119) adds expiring bearer sessions, reviewed ownership checks and a synthetic-only relay. Direct mobile provider calls remain disabled. Synthetic data only. Do not feature until credential rotation and confidentiality review are complete.
 
 ## 4. Hospital Management
 
