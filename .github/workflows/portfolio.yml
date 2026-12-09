@@ -1,10 +1,10 @@
 name: Portfolio browser validation
 on:
   pull_request:
-    paths: ['docs/**', 'tests/portfolio_browser.py', '.github/workflows/portfolio.yml']
+    paths: ['docs/**', 'tests/portfolio_browser.py', 'tests/portfolio_live.py', '.github/workflows/portfolio.yml']
   push:
     branches: [main]
-    paths: ['docs/**', 'tests/portfolio_browser.py', '.github/workflows/portfolio.yml']
+    paths: ['docs/**', 'tests/portfolio_browser.py', 'tests/portfolio_live.py', '.github/workflows/portfolio.yml']
 permissions:
   contents: read
 jobs:
@@ -25,4 +25,20 @@ jobs:
         with:
           name: portfolio-preview
           path: portfolio-screenshots/
+          retention-days: 30
+  public-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/portfolio_live.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-live-preview
+          path: portfolio-live-screenshots/
           retention-days: 30

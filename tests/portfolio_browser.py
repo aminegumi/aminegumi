@@ -4,7 +4,7 @@ out = Path("portfolio-screenshots")
 out.mkdir(exist_ok=True)
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for width,height,name in [(1440,1080,"desktop"), (768,1024,"tablet"), (390,844,"mobile"), (320,720,"small-mobile")]:
+    for width,height,name in [(1448,1086,"desktop"), (768,1024,"tablet"), (390,844,"mobile"), (320,720,"small-mobile")]:
         page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1)
         errors=[]
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -15,9 +15,13 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Horizontal overflow"
         assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(11, 11, 11)", "Stylesheet missing"
         expect(page.locator(".portrait img")).to_be_visible()
-        assert page.locator(".portrait img").evaluate("(img) => img.complete && img.naturalWidth === 320 && img.naturalHeight === 480"), "Portrait failed to load"
+        assert page.locator(".portrait img").evaluate("(img) => img.complete && img.naturalWidth === 540 && img.naturalHeight === 659"), "Portrait failed to load"
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--cream').trim()") == "#F3E7D6"
         assert page.locator(".hero").evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == (2 if width > 760 else 1)
+        assert page.locator("meta[name=portfolio-design]").get_attribute("content") == "editorial-v2"
+        if width >= 1200:
+            assert page.locator("#projects").bounding_box()["y"] < 570, "Hero consumes too much space"
+            assert page.locator("#experience").bounding_box()["y"] < 830, "Project cards consume too much space"
         for section in ["projects","experience","skills","contact"]:
             page.locator("nav a[href='#"+section+"']").click()
             expect(page.locator("#"+section)).to_be_visible()
