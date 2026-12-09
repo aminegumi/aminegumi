@@ -11,10 +11,11 @@ I am pursuing a Mastère Spécialisé® in Data & AI at Télécom Paris while wo
 ## Selected public projects
 | Project | Focus |
 | --- | --- |
-| [Linear Programming Solver](https://github.com/aminegumi/PL_Resolution) | Python, NumPy, mathematical optimization |
-| [SQL Schema Generator](https://github.com/aminegumi/Generateur-Requetes-SQL) | Java, JavaCC, deterministic parsing |
-| [Spring Boot CI/CD Starter](https://github.com/aminegumi/project-psychometrie) | CI, static analysis, containers |
-| [HR Management Platform](https://github.com/aminegumi/PFA-INTEGRAL) | Django, React, business applications |
+| [Linear Programming Solver](https://github.com/aminegumi/linear-programming-solver) | Python, NumPy, optimization; 60 reference-solver comparisons |
+| [SQL Schema Generator](https://github.com/aminegumi/sql-schema-generator) | Java, JavaCC, SQL DDL; MySQL integration tests |
+| [HR Management Platform](https://github.com/aminegumi/hr-management-platform) | Django, React, business applications |
+
+Additional software engineering labs and educational AI prototypes are documented in the project index.
 
 [Explore the full project index and engineering labs](PROJECTS.md).
 
