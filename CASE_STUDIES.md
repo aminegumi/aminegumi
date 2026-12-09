@@ -44,27 +44,26 @@ flowchart LR
 
 ## 3. AI-Assisted Medication Adherence Platform
 
-[Repository](https://github.com/aminegumi/ai-medication-adherence) · [AI service verification](https://github.com/aminegumi/ai-medication-adherence/actions/runs/48316584580)
+[Repository](https://github.com/aminegumi/ai-medication-adherence) · [Consolidated migration](https://github.com/aminegumi/ai-medication-adherence/pull/119) · [Route policy](https://github.com/aminegumi/ai-medication-adherence/blob/develop/docs/route-policy.md)
 
-**Problem:** educational exploration of adherence tracking and AI-assisted interactions.
+**Problem:** educational exploration of adherence tracking, secure service integration and reproducible ML evaluation.
 
-**Approach:** Spring Boot backend, PostgreSQL, Angular and Flutter clients; fixed-weight adherence scoring and rule-based explanations; standalone Flask service with third-party ONNX facial-expression inference and an external LLM integration.
+**Approach:** Spring Boot/PostgreSQL, Angular and Flutter clients; fixed-weight scoring and a separate group-held-out synthetic ML benchmark; expiring bearer sessions, explicit endpoint policies and database-backed resource ownership. An authenticated Java relay supports fixed synthetic engineering scenarios, offline by default. Historical Flask/ONNX inference code is retained for review, not active in the current demo.
 
 ```mermaid
 flowchart TD
-    W["Angular clients"] --> B["Spring Boot API"]
-    M["Flutter client"] --> B
-    B --> D["PostgreSQL"]
-    B --> R["Heuristic scoring and explanations"]
-    P["Standalone Flask AI service"] --> O["Third-party ONNX inference"]
-    P --> L["External LLM, server credential"]
+    C["Local browser demo"] --> S["Spring Security and route policy"]
+    S --> B["Spring Boot services"]
+    B --> D["PostgreSQL and ownership checks"]
+    B --> R["Fixed-weight score"]
+    B --> L["Synthetic-only LLM relay"]
+    L --> F["Offline response or opt-in provider"]
+    M["Independent synthetic ML benchmark"] --> E["Held-out metrics and CI artifacts"]
 ```
 
-The diagram represents component responsibilities, not a verified end-to-end deployment.
+**Verified results:** 11 CI jobs passed before merge; 37 targeted Java tests verify the 95-route inventory and authorization, including all 93 non-public routes and six body-owner checks. Four Flask tests verify seven routes. Both Angular builds, targeted Flutter tests, isolated containers and a real Chromium demonstration passed. [CI and screenshots](https://github.com/aminegumi/ai-medication-adherence/actions/runs/48340854757). The independent synthetic benchmark compares four baselines/models using 2,700 train and 900 test observations, with zero group overlap; logistic regression attained ROC-AUC 0.753366 under the simulated generator. [Metrics with provenance](https://github.com/aminegumi/ai-medication-adherence/blob/develop/ml-evaluation/reference-metrics.json).
 
-**Verified results:** four offline smoke tests pass with no live API key or webcam. The numerical scoring contract passes tests on 1,000 seeded vectors. A separate synthetic ML experiment uses a group-separated holdout (2,700 train / 900 test observations) and compares four baselines/models; logistic regression attained ROC-AUC 0.753366 under the simulated generator. See [benchmark results and provenance](https://github.com/aminegumi/ai-medication-adherence/blob/develop/ml-evaluation/reference-metrics.json). These are not clinical performance estimates.
-
-**Limitations:** no clinical validation, no proven trained adherence predictor, no public deployment, frontend integration and licensing/privacy review outstanding. Spring Boot/PostgreSQL and the separate AI container passed isolated startup checks. Admin bootstrap is opt-in and password hashes are excluded from JSON. Authentication on develop remains simulated; an unmerged [migration draft](https://github.com/aminegumi/ai-medication-adherence/pull/119) adds expiring bearer sessions, reviewed ownership checks and a synthetic-only relay. Direct mobile provider calls remain disabled. Synthetic data only. Do not feature until credential rotation and confidentiality review are complete.
+**Limitations:** seven Spring and five Flask legacy routes deliberately retired. No clinical validation, real patient data, production deployment, or trained model deployed. Legacy frontend flows and full historical test suite remain unverified; credential rotation, confidentiality/licensing review, production security and privacy remain necessary. Do not feature until credential rotation and confidentiality review are complete.
 
 ## 4. Hospital Management
 
