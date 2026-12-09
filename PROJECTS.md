@@ -2,6 +2,8 @@
 
 A curated index of software engineering, algorithms, data engineering and applied AI work. Project names below are presentation titles; repository URLs remain unchanged.
 
+[Technical case studies and verified results](CASE_STUDIES.md)
+
 ## Selected projects
 
 | Project | Demonstrated focus | Repository |
