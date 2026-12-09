@@ -19,7 +19,9 @@ with sync_playwright() as p:
         assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--cream').trim()") == "#F3E7D6"
         assert page.locator(".hero").evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == (2 if width > 760 else 1)
         assert page.locator("meta[name=portfolio-design]").get_attribute("content") == "editorial-v2"
+        page.screenshot(path=str(out/(name+"-review.png")),full_page=True)
         if width >= 1200:
+            print("DESKTOP BOXES", {selector: page.locator(selector).bounding_box() for selector in (".hero","#projects",".project","#experience") if page.locator(selector).count()==1})
             assert page.locator("#projects").bounding_box()["y"] < 570, "Hero consumes too much space"
             assert page.locator("#experience").bounding_box()["y"] < 830, "Project cards consume too much space"
         for section in ["projects","experience","skills","contact"]:

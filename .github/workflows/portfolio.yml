@@ -21,7 +21,8 @@ jobs:
           python -m http.server 8000 --bind 127.0.0.1 --directory docs &
           for i in $(seq 1 10); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           python tests/portfolio_browser.py
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: portfolio-preview
           path: portfolio-screenshots/
