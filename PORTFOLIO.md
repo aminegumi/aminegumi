@@ -1,0 +1,9 @@
+# Portfolio website
+
+Static French-language portfolio in docs/; no backend, analytics, external fonts or private contact details. Selected project evidence refers to actual CI runs. The visual diagrams are illustrations, not screenshots. Professional experience is summarized without internal data or code. Projects requiring credential rotation or confidentiality/licensing review are not highlighted.
+
+Preview locally: `python -m http.server 8000 --directory docs --bind 127.0.0.1`, then open http://127.0.0.1:8000.
+
+To publish on GitHub Pages: repository Settings → Pages → Build and deployment → Deploy from a branch → main → /docs → Save. The expected project-site URL is https://aminegumi.github.io/aminegumi/ once Pages is enabled and deployed. Verify deployment before sharing. The included browser workflow is a test, not a deployment workflow.
+
+The full CV, phone number and private email are not published. Individual project contributions and professional descriptions should be confirmed before external presentation.
