@@ -74,15 +74,29 @@ The separate Angular admin migration ([merged PR #122](https://github.com/amineg
 
 **Limitations:** seven Spring and five Flask legacy routes deliberately retired. No clinical validation, real patient data, production deployment, or trained model deployed. Legacy frontend flows and historical Selenium scenarios remain unverified; credential rotation, confidentiality/licensing review, production security and privacy remain necessary. Do not feature until credential rotation and confidentiality review are complete.
 
-## 4. Hospital Management
+## 4. Hospital Management — Engineering Demo
 
-[Repository](https://github.com/aminegumi/ai-hospital-management) · [Build verification](https://github.com/aminegumi/ai-hospital-management/actions/runs/48106191193)
+[Repository](https://github.com/aminegumi/ai-hospital-management) · [Merged PR #3](https://github.com/aminegumi/ai-hospital-management/pull/3) · [Maven verification](https://github.com/aminegumi/ai-hospital-management/actions/runs/48355265771)
 
-**Problem:** educational hospital-management desktop application with an API-based chat feature.
+**Problem:** isolate a small reproducible engineering demonstration from a historical JavaFX hospital application.
 
-**Approach:** JavaFX, JDBC/MySQL and a basic OpenAI API client. Maven verification on Java 23; credential configuration externalized and request serialization handled with Jackson.
+**Approach:** JavaFX assistant, two fixed synthetic software scenarios, deterministic offline mode, opt-in provider transport with bounded timeout and response parsing, explicit fallback labels. MySQL configuration moved to environment variables; historical administrator login uses prepared SQL, and legacy staff roles are disabled.
 
-**Verified result:** Maven verification passed. Live API, database connectivity and UI flows not verified. No clinical use or real patient records.
+**Verified results:** Maven build and four assistant tests passed, including offline responses, mocked provider, invalid/oversized payloads and transport failure.
+
+**Limitations:** no live model call, GUI automation or complete historical database workflow tested. Legacy password storage and permissions are not production-ready. No clinical claims or real patient data.
+
+## 5. Spring Boot CI/CD Starter
+
+[Repository](https://github.com/aminegumi/spring-boot-cicd-starter) · [Merged PR #16](https://github.com/aminegumi/spring-boot-cicd-starter/pull/16) · [Maven verification](https://github.com/aminegumi/spring-boot-cicd-starter/actions/runs/48355548112) · [Docker runtime verification](https://github.com/aminegumi/spring-boot-cicd-starter/actions/runs/48355548104)
+
+**Problem:** provide a minimal reproducible stateless service and verified CI/container foundation without unnecessary database dependencies.
+
+**Approach:** Java 17, Spring Boot, explicit HTTP allowlist, minimal Actuator health endpoint, Maven/JUnit and JaCoCo, multi-stage non-root Docker image, read-only container filesystem and local port mapping.
+
+**Verified results:** both CI jobs passed; Maven HTTP tests and actual container startup, health and hello responses, denied sensitive Actuator endpoint, non-root image user. A tested container image was archived by CI (seven-day retention).
+
+**Limitations:** infrastructure scaffold rather than a full business application; no external deployment, Sonar scan, CodeQL result or registry publication verified in these runs.
 
 ## Next portfolio evidence
 
