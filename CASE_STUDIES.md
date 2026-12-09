@@ -63,7 +63,9 @@ flowchart TD
 
 **Verified results:** 11 CI jobs passed before merge; 37 targeted Java tests verify the 95-route inventory and authorization, including all 93 non-public routes and six body-owner checks. Four Flask tests verify seven routes. Both Angular builds, targeted Flutter tests, isolated containers and a real Chromium demonstration passed. [CI and screenshots](https://github.com/aminegumi/ai-medication-adherence/actions/runs/48340854757). The independent synthetic benchmark compares four baselines/models using 2,700 train and 900 test observations, with zero group overlap; logistic regression attained ROC-AUC 0.753366 under the simulated generator. [Metrics with provenance](https://github.com/aminegumi/ai-medication-adherence/blob/develop/ml-evaluation/reference-metrics.json).
 
-**Limitations:** seven Spring and five Flask legacy routes deliberately retired. No clinical validation, real patient data, production deployment, or trained model deployed. Legacy frontend flows and full historical test suite remain unverified; credential rotation, confidentiality/licensing review, production security and privacy remain necessary. Do not feature until credential rotation and confidentiality review are complete.
+The standard Maven regression suite was subsequently migrated and passed **567 tests, zero failures, zero errors and zero skipped** ([CI report](https://github.com/aminegumi/ai-medication-adherence/actions/runs/48349368207), [merged PR #123](https://github.com/aminegumi/ai-medication-adherence/pull/123)). The separate legacy Selenium profile was not run.
+
+**Limitations:** seven Spring and five Flask legacy routes deliberately retired. No clinical validation, real patient data, production deployment, or trained model deployed. Legacy frontend flows and historical Selenium scenarios remain unverified; credential rotation, confidentiality/licensing review, production security and privacy remain necessary. Do not feature until credential rotation and confidentiality review are complete.
 
 ## 4. Hospital Management
 
