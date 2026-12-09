@@ -2,26 +2,27 @@
 
 These case studies record observable repository features and verified automated checks. They are a starting point for the portfolio, not a claim of sole authorship or production readiness. Individual contributions, dates and screenshots must be confirmed before external presentation.
 
-## 1. Linear Programming & Simplex Solver
+## 1. Linear Programming & Two-Phase Simplex Solver
 
-[Repository](https://github.com/aminegumi/linear-programming-solver) · [Verification](https://github.com/aminegumi/linear-programming-solver/actions/runs/48316260910)
+[Repository](https://github.com/aminegumi/linear-programming-solver) · [Merged PR #6](https://github.com/aminegumi/linear-programming-solver/pull/6) · [Verification](https://github.com/aminegumi/linear-programming-solver/actions/runs/48353349752)
 
-**Problem:** explore constrained linear optimization and intermediate simplex tableaux in an educational web interface.
+**Problem:** explore constrained linear optimization, feasibility and intermediate simplex tableaux in an educational web interface.
 
-**Approach:** a custom NumPy tableau algorithm with slack variables, pivot selection and a Django form. The reference solver is used for testing, not as the implementation.
+**Approach:** a custom NumPy two-phase tableau solver supporting signed RHS, mixed inequalities/equalities and max/min with nonnegative variables. Phase I removes artificial variables; Phase II optimizes the original objective. Bland pivots, bounded iterations and final feasibility/objective checks. SciPy HiGHS is used only as a test reference.
 
 ```mermaid
 flowchart LR
-    A["Linear objective and constraints"] --> B["Django input validation"]
-    B --> C["NumPy simplex tableaux"]
-    C --> D["Solution and iterations"]
-    E["SciPy HiGHS"] --> F["Objective and feasibility comparison"]
-    C --> F
+    A["Linear objective and mixed constraints"] --> B["Normalize and find feasible basis"]
+    B --> C["Phase II simplex"]
+    C --> D["Final numerical checks"]
+    D --> E["Solution and phase-labeled trace"]
+    F["SciPy HiGHS"] --> G["Reference comparisons"]
+    C --> G
 ```
 
-**Verified results:** 60 deterministic comparisons on 30 bounded feasible problems in 2, 3 and 5 dimensions, for max/min. Objective tolerance 1e-7; feasibility checked. Seven initial regression tests plus expanded reference and degeneracy checks.
+**Verified results:** 15 Django tests passed, including 180 deterministic max/min comparisons with HiGHS (60 original bounded cases and 120 new mixed-constraint cases), infeasibility, unboundedness, Beale's cycling example, redundant equalities and iteration budget. Both CI jobs passed; Chromium verified maximum 10, minimum 4 and infeasible status. The workflow retains genuine screenshots for a limited period.
 
-**Limitations:** no general Phase I, numerical scaling and anti-cycling need work. Chromium now verifies the sample solution with objective 10. Genuine screenshots are retained in the [browser workflow artifact](https://github.com/aminegumi/linear-programming-solver/actions/runs/48318970133) for 30 days.
+**Limitations:** educational dense floating-point solver, not a production optimizer; no integer/free-variable support, sparse scaling or rigorous numerical certificates. Tolerances can affect ill-conditioned inputs. The validation applies to the tested domain.
 
 ## 2. SQL Schema Generator
 
