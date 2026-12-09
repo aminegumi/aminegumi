@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mohammed Amine AGOUMI — ingénieur informatique, alternant Data & IA chez FLOA et étudiant à Télécom Paris. Portfolio technique.">
+  <meta name="theme-color" content="#101d2e">
+  <title>Mohammed Amine AGOUMI | Data & AI Engineering</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="wrap navigation">
+  <a class="brand" href="#main"><span class="mark">MA</span><span>Mohammed Amine<br><strong>AGOUMI</strong></span></a>
+  <nav aria-label="Navigation principale"><a href="#projects">Projets</a><a href="#experience">Parcours</a><a href="#skills">Compétences</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> DATA & AI ENGINEERING · FRANCE</p>
+      <h1 id="hero-title">L'IA, de la donnée<br>au système <em>fiable.</em></h1>
+      <p class="intro">Mohammed Amine AGOUMI, ingénieur informatique, alternant Data &amp; IA chez FLOA et étudiant en Mastère Spécialisé® à Télécom Paris.</p>
+      <p class="muted">Je développe mon expertise à l'intersection du machine learning, de l'ingénierie des données et de la qualité logicielle. Objectif : AI Engineer à partir de novembre 2027.</p>
+      <div class="actions"><a class="primary" href="#projects">Découvrir mes projets <span aria-hidden="true">↓</span></a><a class="secondary" href="https://github.com/aminegumi">GitHub ↗</a></div>
+    </div>
+    <aside class="focus" aria-label="Axes techniques">
+      <p class="eyebrow">01 / APPROCHE</p><h2>Construire.<br>Évaluer.<br>Industrialiser.</h2>
+      <div class="focus-line"><span>01</span> Données &amp; contrats</div>
+      <div class="focus-line"><span>02</span> Modèles &amp; évaluation</div>
+      <div class="focus-line"><span>03</span> Tests &amp; déploiement</div>
+    </aside>
+  </section>
+  <section class="section wrap" id="projects" aria-labelledby="projects-title">
+    <div class="section-top"><div><p class="eyebrow">02 / PROJETS</p><h2 id="projects-title">Des preuves techniques,<br>pas seulement des technologies.</h2></div><p class="muted">Sélection de dépôts académiques modernisés avec validation automatisée. Les chiffres ci-dessous décrivent les résultats des dépôts, non une contribution individuelle exclusive.</p></div>
+    <div class="projects">
+      <article class="project">
+        <div class="project-visual"><span>OPTIMISATION</span><svg viewBox="0 0 300 116" role="img" aria-label="Schéma conceptuel de la région réalisable"><g stroke="#526d86" fill="none" stroke-width="1"><path d="M22 8V100H282M22 75H282M22 50H282M22 25H282M72 8V100M122 8V100M172 8V100M222 8V100M272 8V100"/></g><path d="M22 100L22 42L113 42L205 83L205 100Z" fill="#24b8a2" fill-opacity=".26" stroke="#62e2ca" stroke-width="2"/><path d="M36 8L242 100M114 8V100" stroke="#aec9dd" stroke-dasharray="5 5"/><circle cx="113" cy="42" r="5" fill="#f3bd75"/></svg><strong>180</strong><small>comparaisons avec HiGHS</small></div>
+        <div class="project-body"><p class="eyebrow">PYTHON · NUMPY · DJANGO</p><h3>Linear Programming Solver</h3><p>Simplexe en deux phases : contraintes mixtes, recherche de faisabilité, règle de Bland et contrôle numérique de la solution.</p><p class="evidence">15 tests Django réussis · validation Chromium</p><p class="limit">Solveur pédagogique, non destiné à l'optimisation industrielle à grande échelle.</p><div class="links"><a href="https://github.com/aminegumi/linear-programming-solver">Code source ↗</a><a href="https://github.com/aminegumi/linear-programming-solver/actions/runs/48353349752">Tests ↗</a></div></div>
+      </article>
+      <article class="project">
+        <div class="project-visual sql"><span>DATA ENGINEERING</span><div class="mini-flow"><b>DSL</b><i>→</i><b>Validation</b><i>→</i><b>DDL</b></div><div class="dialects"><b>MySQL</b><b>PostgreSQL</b></div><strong>22</strong><small>vérifications sémantiques</small></div>
+        <div class="project-body"><p class="eyebrow">JAVA · JAVACC · SQL</p><h3>SQL Schema Generator</h3><p>Compilation déterministe d'un langage de description de schémas vers deux dialectes SQL, avec résolution des dépendances.</p><p class="evidence">4 jobs CI réussis · DDL testé sur deux moteurs</p><p class="limit">DSL restreint, pas de génération SQL par LLM.</p><div class="links"><a href="https://github.com/aminegumi/sql-schema-generator">Code source ↗</a><a href="https://github.com/aminegumi/sql-schema-generator/actions/runs/48352040305">Tests ↗</a></div></div>
+      </article>
+      <article class="project">
+        <div class="project-visual devops"><span>SOFTWARE ENGINEERING</span><div class="pipeline"><b>Commit</b><i>↓</i><b>Maven verify</b><i>↓</i><b>Docker · HTTP</b></div><strong>2/2</strong><small>jobs de validation réussis</small></div>
+        <div class="project-body"><p class="eyebrow">JAVA · SPRING BOOT · DOCKER</p><h3>Spring Boot CI/CD Starter</h3><p>Socle HTTP stateless, tests Maven, image multi-stage non-root et validation du conteneur en exécution.</p><p class="evidence">Health check et contrôle d'accès vérifiés</p><p class="limit">Infrastructure de démonstration ; aucun déploiement externe revendiqué.</p><div class="links"><a href="https://github.com/aminegumi/spring-boot-cicd-starter">Code source ↗</a><a href="https://github.com/aminegumi/spring-boot-cicd-starter/actions/runs/48355548104">Tests ↗</a></div></div>
+      </article>
+    </div>
+    <p class="note">Les visuels sont des schémas conceptuels, et non des captures d'écran ou des résultats d'expériences. Les rapports GitHub Actions constituent les preuves de validation.</p>
+    <a class="secondary" href="https://github.com/aminegumi/aminegumi/blob/main/PROJECTS.md">Explorer l'index des projets ↗</a>
+  </section>
+  <section class="section wrap" id="experience">
+    <p class="eyebrow">03 / PARCOURS</p><h2>Expérience &amp; formation</h2>
+    <div class="timeline">
+      <article><div><span class="period">Depuis 2026</span><h3>FLOA</h3><p class="muted">Alternance · Data &amp; IA</p></div><p>Ingénierie des données, data quality et génération de Data Contracts assistée par IA. Travail autour de la gouvernance, des métadonnées et de workflows de validation. Détails internes non publiés.</p></article>
+      <article><div><span class="period">Mars – août 2026</span><h3>CGI Technologies &amp; Solutions</h3><p class="muted">Stage de fin d'études · AIOps</p></div><p>Prototype d'analyse et d'anticipation d'incidents IT à partir de logs mainframe, expérimentation ML/DL et assistance LLM enrichie par des tickets historiques. Aucun jeu de données ni code professionnel publié.</p></article>
+      <article><div><span class="period">Juil. – sept. 2025</span><h3>CGI Technologies &amp; Solutions</h3><p class="muted">Stage Data &amp; IA</p></div><p>Tableaux de bord analytiques et POC de génération de rapports à partir de données structurées.</p></article>
+      <article><div><span class="period">Juil. – août 2024</span><h3>Integral Progress Technologie</h3><p class="muted">Stage développement</p></div><p>API REST et tableaux de bord de reporting.</p></article>
+    </div>
+    <div class="education"><article><p class="eyebrow">DEPUIS SEPT. 2026</p><h3>Télécom Paris</h3><p>Executive Mastère Spécialisé® Data &amp; Intelligence Artificielle · alternance</p></article><article><p class="eyebrow">2023 – 2026</p><h3>EMSI Marrakech</h3><p>Diplôme d'ingénieur en Informatique &amp; Réseaux · MIAGE</p></article></div>
+  </section>
+  <section class="section wrap" id="skills">
+    <p class="eyebrow">04 / COMPÉTENCES</p><h2>Un profil en construction.</h2>
+    <div class="skill-grid">
+      <article><h3>Data Engineering</h3><p>Python, SQL, Pandas, Snowflake, PostgreSQL, MySQL, data quality, Data Contracts.</p></article>
+      <article><h3>ML &amp; Deep Learning</h3><p>NumPy, scikit-learn, PyTorch, évaluation de modèles et optimisation.</p></article>
+      <article><h3>LLM Engineering</h3><p>RAG, API LLM, orchestration de workflows. Approfondissement : évaluation et agents.</p></article>
+      <article><h3>Software &amp; MLOps</h3><p>Java, Spring Boot, Django, Flask, Git, Docker, tests et CI/CD.</p></article>
+    </div><p class="note">Domaines de pratique et d'apprentissage, sans revendication d'expertise uniforme sur chaque outil.</p>
+  </section>
+  <section class="contact wrap" id="contact"><p class="eyebrow">05 / CONTACT</p><h2>Construisons des systèmes IA fiables.</h2><p>Disponible pour échanger sur les projets Data &amp; IA et les opportunités à partir de novembre 2027.</p><div class="actions"><a class="primary" href="https://fr.linkedin.com/in/mohammed-amine-agoumi">LinkedIn ↗</a><a class="secondary" href="https://github.com/aminegumi">GitHub ↗</a></div></section>
+</main>
+<footer class="wrap"><span>© 2026 Mohammed Amine AGOUMI</span><span>Portfolio technique · Français / English</span></footer>
+</body></html>
