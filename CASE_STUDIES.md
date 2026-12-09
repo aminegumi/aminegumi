@@ -4,7 +4,7 @@ These case studies record observable repository features and verified automated 
 
 ## 1. Linear Programming & Simplex Solver
 
-[Repository](https://github.com/aminegumi/PL_Resolution) · [Verification](https://github.com/aminegumi/PL_Resolution/actions/runs/48316260910)
+[Repository](https://github.com/aminegumi/linear-programming-solver) · [Verification](https://github.com/aminegumi/linear-programming-solver/actions/runs/48316260910)
 
 **Problem:** explore constrained linear optimization and intermediate simplex tableaux in an educational web interface.
 
@@ -21,11 +21,11 @@ flowchart LR
 
 **Verified results:** 60 deterministic comparisons on 30 bounded feasible problems in 2, 3 and 5 dimensions, for max/min. Objective tolerance 1e-7; feasibility checked. Seven initial regression tests plus expanded reference and degeneracy checks.
 
-**Limitations:** no general Phase I, numerical scaling and anti-cycling need work. Chromium now verifies the sample solution with objective 10. Genuine screenshots are retained in the [browser workflow artifact](https://github.com/aminegumi/PL_Resolution/actions/runs/48318970133) for 30 days.
+**Limitations:** no general Phase I, numerical scaling and anti-cycling need work. Chromium now verifies the sample solution with objective 10. Genuine screenshots are retained in the [browser workflow artifact](https://github.com/aminegumi/linear-programming-solver/actions/runs/48318970133) for 30 days.
 
 ## 2. SQL Schema Generator
 
-[Repository](https://github.com/aminegumi/Generateur-Requetes-SQL) · [Verification](https://github.com/aminegumi/Generateur-Requetes-SQL/actions/runs/48316330364)
+[Repository](https://github.com/aminegumi/sql-schema-generator) · [Verification](https://github.com/aminegumi/sql-schema-generator/actions/runs/48316330364)
 
 **Problem:** translate structured French-language schema descriptions into SQL DDL.
 
@@ -40,11 +40,11 @@ flowchart LR
     E --> F["Constraint checks"]
 ```
 
-**Verified results:** Java 17 compilation, parser smoke checks, actual MySQL execution, insertion and rejection of duplicate unique or null required values. Auto-increment checked. Other dialects and foreign keys not established. The Swing application also passed a desktop UI check, with a genuine screenshot in the [workflow artifact](https://github.com/aminegumi/Generateur-Requetes-SQL/actions/runs/48319412242).
+**Verified results:** Java 17 compilation, parser smoke checks, actual MySQL execution, insertion and rejection of duplicate unique or null required values. Auto-increment checked. Other dialects and foreign keys not established. The Swing application also passed a desktop UI check, with a genuine screenshot in the [workflow artifact](https://github.com/aminegumi/sql-schema-generator/actions/runs/48319412242).
 
 ## 3. AI-Assisted Medication Adherence Platform
 
-[Repository](https://github.com/aminegumi/adhesion-app) · [AI service verification](https://github.com/aminegumi/adhesion-app/actions/runs/48316584580)
+[Repository](https://github.com/aminegumi/ai-medication-adherence) · [AI service verification](https://github.com/aminegumi/ai-medication-adherence/actions/runs/48316584580)
 
 **Problem:** educational exploration of adherence tracking and AI-assisted interactions.
 
@@ -68,7 +68,7 @@ The diagram represents component responsibilities, not a verified end-to-end dep
 
 ## 4. Hospital Management
 
-[Repository](https://github.com/aminegumi/Hospital-Mamagement) · [Build verification](https://github.com/aminegumi/Hospital-Mamagement/actions/runs/48106191193)
+[Repository](https://github.com/aminegumi/ai-hospital-management) · [Build verification](https://github.com/aminegumi/ai-hospital-management/actions/runs/48106191193)
 
 **Problem:** educational hospital-management desktop application with an API-based chat feature.
 
