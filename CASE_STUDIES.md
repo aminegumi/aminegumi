@@ -98,6 +98,36 @@ The separate Angular admin migration ([merged PR #122](https://github.com/amineg
 
 **Limitations:** infrastructure scaffold rather than a full business application; no external deployment, Sonar scan, CodeQL result or registry publication verified in these runs.
 
+## 6. Academic Certification Platform
+
+[Repository](https://github.com/aminegumi/academic-certification-platform) · [Merged PR #2](https://github.com/aminegumi/academic-certification-platform/pull/2) · [CI evidence](https://github.com/aminegumi/academic-certification-platform/actions/runs/48357401885)
+
+**Approach:** focused modernization of the historical PHP/MySQL login paths: prepared lookups, password hash verification, session regeneration and environment-based configuration.
+
+**Verified results:** eight authentication checks against MySQL 8.4 and six PHP syntax checks passed before merge. The owner confirms that the two school CSV examples are fictional.
+
+**Limitations:** full database schema, browser workflows, CRUD authorization, exports, uploads and dependencies remain unverified. Local synthetic tests only.
+
+## 7. Internship Management System
+
+[Repository](https://github.com/aminegumi/internship-management-system) · [Merged PR #2](https://github.com/aminegumi/internship-management-system/pull/2) · [CI evidence](https://github.com/aminegumi/internship-management-system/actions/runs/48357650320)
+
+**Approach:** shared parameterized login contract, password hash verification, portal role separation, session regeneration and environment configuration for login.
+
+**Verified results:** eight authentication checks against MySQL 8.4 and eight PHP syntax checks passed before merge.
+
+**Limitations:** old plaintext accounts need reset, legacy secretary access and historical registration/password mutation POSTs are disabled. FTP, uploads, other database connections, direct route authorization and full legacy interface remain unreviewed. Not deployable as a production service.
+
+## 8. HR Management Platform
+
+[Repository](https://github.com/aminegumi/hr-management-platform) · [Merged PR #3](https://github.com/aminegumi/hr-management-platform/pull/3) · [CI evidence](https://github.com/aminegumi/hr-management-platform/actions/runs/48357158751)
+
+**Approach:** Django REST Framework staff-only resource access, password validation, token revocation, basic business validation, clean SQLite migrations and React/Vite bundle build.
+
+**Verified results:** both CI jobs passed, including five API tests covering access control, registration without privilege escalation, token revocation and basic employee/department creation. Vite produced the frontend bundle.
+
+**Limitations:** no complete browser journey, TypeScript type check or frontend logout integration verification. Fine-grained HR roles, real data protection and dependency security review remain necessary.
+
 ## Next portfolio evidence
 
 - Download the verified Simplex and SQL Generator screenshot artifacts before expiration; capture other UIs using synthetic data.
