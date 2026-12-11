@@ -55,3 +55,10 @@ body{background:radial-gradient(ellipse at 68% 32%,rgba(166,138,109,.045),transp
 .portrait .portrait-subject{width:88%;left:12%;top:-10px}
 @media(min-width:1200px){.hero{min-height:455px;padding-top:20px;padding-bottom:20px}.portrait{height:415px}.project{padding:16px 18px 13px;gap:21px;min-height:137px}.project h3{font-size:1.24rem;line-height:1.12}.project p{font-size:.87rem;line-height:1.38;margin:5px 0 7px}.project .tags span{font-size:.72rem;padding:3px 9px}.section-heading{margin-bottom:15px}.section{padding-bottom:14px}.lower-grid{gap:45px}}
 @media(max-width:760px){.portrait .portrait-subject{width:96%;left:4%;top:-4px}}
+
+/* Contour calibrated against the actual portrait crop; preserve the original photograph. */
+.portrait .portrait-subject{clip-path:polygon(77.8% 14.4%,75.4% 14.1%,72.9% 12.3%,69.9% 10.3%,65.8% 9.4%,62.6% 7.8%,58.1% 6.8%,51.9% 6.5%,46.2% 8.4%,40.1% 9.9%,35.8% 12.2%,32.4% 15.2%,29.4% 17.4%,28.2% 19.2%,27.5% 23.2%,28% 26.6%,29% 27.8%,28.7% 32.8%,30.9% 36.9%,29.2% 39.4%,29.2% 41%,30.9% 44.2%,32% 49.3%,33.5% 50.4%,35.8% 55.4%,35.5% 61.5%,30.9% 65.8%,25.4% 68.8%,16.5% 71.8%,10.9% 73.8%,4.8% 76.2%,0% 77.6%,0% 100%,100% 100%,100% 81.2%,94% 79.1%,89.8% 77.1%,82.3% 74.4%,69.9% 67%,67.8% 64.6%,68.2% 61%,70% 58.9%,72.1% 54.3%,72.5% 51.8%,74.8% 50.5%,76.3% 47.4%,78.4% 41.3%,77.7% 39%,76.5% 38%,78% 36.2%,79% 32.2%,79.1% 28.5%,80.3% 25.8%,81.9% 23.4%,81.5% 19.9%,79.4% 19.1%,79.7% 17.6%,79.2% 15.4%);width:100%;left:0;top:-28px}
+.portrait-frame{right:50px}
+.hero-lines{mask-image:linear-gradient(to bottom,#000 68%,transparent 100%)}
+@media(min-width:1200px){.portrait{transform:translateX(-22px)}.hero-lines{left:-56px;width:calc(100% + 112px)}}
+@media(max-width:760px){.portrait .portrait-subject{width:100%;left:0;top:-12px}.portrait-frame{right:39px}}
